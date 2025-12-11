@@ -1,0 +1,299 @@
+﻿@{
+    var theme = Context.Request.Cookies["theme"] ?? "light";
+}
+
+<!DOCTYPE html>
+<html lang="en" class="@theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TpTodo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TpTodo.styles.css" asp-append-version="true" />
+
+    <style>
+        html.light {
+            background-color: white;
+            color: black;
+        }
+
+        html.dark {
+            background-color: #121212;
+            color: white;
+        }
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+            body.light {
+                background-color: white;
+                color: black;
+            }
+
+            body.dark {
+                background-color: #121212;
+                color: white;
+            }
+
+        .navbar {
+            z-index: 1000;
+        }
+
+        header {
+            z-index: 1000;
+        }
+
+        html.dark .navbar-light {
+            background-color: #1e1e1e !important;
+            border-bottom-color: #444 !important;
+        }
+
+        body.dark .navbar-light {
+            background-color: #1e1e1e !important;
+            border-bottom-color: #444 !important;
+        }
+
+            html.dark .navbar-light .navbar-brand,
+            html.dark .navbar-light .nav-link,
+            html.dark .navbar-light .nav-link.text-dark,
+            body.dark .navbar-light .navbar-brand,
+            body.dark .navbar-light .nav-link,
+            body.dark .navbar-light .nav-link.text-dark {
+                color: #f8f9fa !important;
+            }
+
+        html.dark .bg-white,
+        body.dark .bg-white {
+            background-color: #1e1e1e !important;
+        }
+
+        html.dark .border-bottom,
+        body.dark .border-bottom {
+            border-bottom-color: #444 !important;
+        }
+
+        html.dark .border-top,
+        body.dark .border-top {
+            border-top-color: #444 !important;
+        }
+
+        html.dark .text-muted,
+        body.dark .text-muted {
+            color: #adb5bd !important;
+        }
+
+        html.dark .footer,
+        body.dark .footer {
+            background-color: #1e1e1e;
+        }
+
+        html.dark .container,
+        body.dark .container {
+            color: white;
+        }
+
+        html.dark main,
+        body.dark main {
+            color: white;
+        }
+
+        html.dark a,
+        body.dark a {
+            color: #0dcaf0;
+        }
+
+            html.dark a:hover,
+            body.dark a:hover {
+                color: #31d0ff;
+            }
+
+        html.dark .badge.bg-light,
+        body.dark .badge.bg-light {
+            background-color: #495057 !important;
+            color: white !important;
+        }
+
+        html.dark .badge.text-dark,
+        body.dark .badge.text-dark {
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="@theme">
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                <div class="container-fluid">
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TpTodo</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    }
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; 2025 - TpTodo - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                <span class="float-end">
+                    Theme: <span class="badge @(theme == "dark" ? "bg-dark" : "bg-light text-dark")" id="themeBadge">@theme.ToUpper()</span>
+                </span>
+            </div>
+        </footer>
+    }
+    else
+    {
+        <footer class="border-top footer text-muted mt-5">
+            <div class="container text-center">
+                &copy; 2025 - TpTodo - <a href="#">Privacy</a>
+            </div>
+        </footer>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function createThemeButton() {
+            const style = document.createElement('style');
+            style.textContent = `
+                #themeButtonWrapper {
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 999999;
+                }
+
+                #themeButtonWrapper button {
+                    padding: 12px 18px;
+                    background-color: #0d6efd;
+                    color: white;
+                    border: 2px solid white;
+                    border-radius: 25px;
+                    font-weight: bold;
+                    font-size: 14px;
+                    cursor: pointer;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                    font-family: inherit;
+                }
+
+                #themeButtonWrapper button:hover {
+                    background-color: #0b5ed7;
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+                }
+
+                #themeButtonWrapper button:active {
+                    transform: translateY(0);
+                }
+
+                html.dark #themeButtonWrapper button {
+                    background-color: #6c757d;
+                    border-color: #121212;
+                }
+
+                html.dark #themeButtonWrapper button:hover {
+                    background-color: #5a6268;
+                }
+
+
+                }
+            `;
+            document.head.appendChild(style);
+
+            const wrapper = document.createElement('div');
+            wrapper.id = 'themeButtonWrapper';
+            wrapper.innerHTML = `
+                <button id="themeBtn" type="button" title="Toggle theme">
+                    <span id="themeBtnIcon">🌙</span>
+                    <span class="btn-text" id="themeBtnText">Dark Mode</span>
+                </button>
+            `;
+            document.body.appendChild(wrapper);
+
+            document.getElementById('themeBtn').addEventListener('click', toggleDarkMode);
+
+            updateThemeUI();
+        }
+
+        function getCurrentTheme() {
+            return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+
+        function updateThemeUI() {
+            const theme = getCurrentTheme();
+            const icon = document.getElementById('themeBtnIcon');
+            const text = document.getElementById('themeBtnText');
+            const badge = document.getElementById('themeBadge');
+
+            if (icon) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            }
+            if (text) {
+                text.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+            }
+            if (badge) {
+                badge.textContent = theme.toUpperCase();
+            }
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const body = document.body;
+            const currentTheme = getCurrentTheme();
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.classList.remove('light', 'dark');
+            html.classList.add(newTheme);
+            body.classList.remove('light', 'dark');
+            body.classList.add(newTheme);
+
+            const expires = new Date();
+            expires.setFullYear(expires.getFullYear() + 1);
+            document.cookie = `theme=${newTheme}; expires=${expires.toUTCString()}; path=/`;
+
+            updateThemeUI();
+
+            console.log('Theme toggled to:', newTheme);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', createThemeButton);
+        } else {
+            createThemeButton();
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
